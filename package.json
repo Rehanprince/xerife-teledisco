@@ -1,0 +1,99 @@
+{
+  "name": "xerife-teledisco",
+  "version": "0.10.0",
+  "description": "Xerife TeleDisco - use o Telegram como uma unidade de disco ilimitada",
+  "main": "main.js",
+  "author": "Xerife Tech",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/test-envio-cifra.js && node test/test-sync.js && node test/test-pastas.js && node test/test-login-cache.js && node test/test-icones.js && node test/test-drive.js",
+    "dist": "node build/limpar-dist.js && electron-builder --win nsis portable && node build/limpar-dist.js",
+    "dist:mac": "node build/limpar-dist.js && electron-builder --mac dmg zip && node build/limpar-dist.js",
+    "dist:all": "node build/limpar-dist.js && electron-builder --win nsis portable --mac dmg zip && node build/limpar-dist.js"
+  },
+  "build": {
+    "appId": "tech.xerife.teledisco",
+    "productName": "Xerife TeleDisco",
+    "copyright": "Criado por Xerife Tech",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "assets/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor",
+        "filter": [
+          "rclone*",
+          "winfsp.msi",
+          "LICENSE*"
+        ]
+      }
+    ],
+    "compression": "maximum",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "icon": "assets/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "artifactName": "Xerife-TeleDisco-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xerife TeleDisco",
+      "artifactName": "Xerife-TeleDisco-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "Xerife-TeleDisco-${version}-portatil.${ext}"
+    },
+    "dmg": {
+      "title": "Xerife TeleDisco",
+      "icon": "assets/icon.icns",
+      "contents": [
+        { "x": 180, "y": 170, "type": "file" },
+        { "x": 480, "y": 170, "type": "link", "path": "/Applications" }
+      ],
+      "window": { "width": 660, "height": 400 }
+    }
+  },
+  "dependencies": {
+    "big-integer": "^1.6.52",
+    "qrcode": "^1.5.4",
+    "telegram": "^2.26.22",
+    "keytar": "^7.9.0"
+  },
+  "optionalDependencies": {
+    "fuse-bindings": "^2.8.0"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
